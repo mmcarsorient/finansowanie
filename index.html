@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard Finansowy - ASO</title>
+    <title>Dashboard Finansowy ASO - Kredyt & Leasing</title>
     <style>
         :root {
             --bg-color: #0f172a;
             --card-bg: #1e293b;
-            --accent-color: #2563eb;
-            --accent-hover: #1d4ed8;
+            --accent-credit: #2563eb;
+            --accent-lease: #10b981;
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
             --border-color: #334155;
@@ -37,7 +37,7 @@
             border: 1px solid var(--border-color);
             border-radius: 12px;
             width: 100%;
-            max-width: 900px;
+            max-width: 1200px;
             padding: 30px;
             box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
         }
@@ -50,7 +50,6 @@
 
         header h1 {
             font-size: 24px;
-            color: var(--text-main);
         }
 
         header p {
@@ -58,14 +57,14 @@
             font-size: 14px;
         }
 
-        .grid-2 {
+        .grid-3 {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: 1.2fr 1fr 1fr;
             gap: 20px;
         }
 
-        @media (max-width: 768px) {
-            .grid-2 {
+        @media (max-width: 1024px) {
+            .grid-3 {
                 grid-template-columns: 1fr;
             }
         }
@@ -83,7 +82,7 @@
 
         label {
             display: block;
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 600;
             margin-bottom: 6px;
             color: var(--text-muted);
@@ -107,7 +106,7 @@
             top: 50%;
             transform: translateY(-50%);
             color: var(--text-muted);
-            font-size: 14px;
+            font-size: 13px;
         }
 
         input, select {
@@ -117,39 +116,53 @@
             border: 1px solid var(--border-color);
             border-radius: 6px;
             color: #fff;
-            font-size: 15px;
-            transition: border 0.2s;
+            font-size: 14px;
         }
 
         input:focus, select:focus {
             outline: none;
-            border-color: var(--accent-color);
+            border-color: var(--accent-credit);
         }
 
         .results-card {
-            background: linear-gradient(135deg, #1e40af, #1e3a8a);
             border-radius: 8px;
-            padding: 25px;
+            padding: 22px;
             display: flex;
             flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
+            justify-content: space-between;
             height: 100%;
+        }
+
+        .results-card.credit {
+            background: linear-gradient(135deg, #1e40af, #1e3a8a);
+        }
+
+        .results-card.lease {
+            background: linear-gradient(135deg, #065f46, #064e3b);
         }
 
         .results-card h2 {
             font-size: 14px;
             text-transform: uppercase;
             letter-spacing: 1px;
-            color: #bfdbfe;
-            margin-bottom: 10px;
+            color: #fff;
+            margin-bottom: 5px;
+            text-align: center;
+        }
+
+        .results-card .sub-title {
+            font-size: 11px;
+            color: rgba(255,255,255,0.7);
+            text-align: center;
+            margin-bottom: 15px;
+            text-transform: uppercase;
         }
 
         .main-rate {
-            font-size: 42px;
+            font-size: 34px;
             font-weight: 800;
             color: #fff;
+            text-align: center;
             margin-bottom: 20px;
         }
 
@@ -162,9 +175,17 @@
         .summary-row {
             display: flex;
             justify-content: space-between;
-            font-size: 14px;
+            font-size: 13px;
             margin-bottom: 8px;
             color: #e2e8f0;
+        }
+
+        .badge {
+            background: rgba(255,255,255,0.2);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: bold;
         }
     </style>
 </head>
@@ -172,46 +193,33 @@
 
 <div class="dashboard">
     <header>
-        <h1>Szybki Kalkulator Raty – Multibrand ASO</h1>
-        <p>Obsługa marek chińskich i japońskich | Wersja mobilna dla handlowców</p>
+        <h1 id="mainTitle">Kalkulator Finansowy ASO</h1>
+        <p>Porównanie Kredytu Detalicznego oraz Leasingu Operacyjnego</p>
     </header>
 
-    <div class="grid-2">
+    <div class="grid-3">
+        <!-- 1. PARAMETRY WEJŚCIOWE -->
         <div class="calculator-inputs">
-            <div class="grid-2" style="gap: 10px;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
                 <div class="form-group">
                     <label>Marka</label>
-                    <input type="text" id="brand" placeholder="np. Omoda, Toyota" value="">
+                    <input type="text" id="brand" placeholder="np. Toyota, Omoda">
                 </div>
                 <div class="form-group">
                     <label>Model</label>
-                    <input type="text" id="model" placeholder="np. 5, RAV4" value="">
+                    <input type="text" id="model" placeholder="np. RAV4, 5">
                 </div>
             </div>
 
             <div class="form-group">
-                <label>Cena samochodu (brutto)</label>
+                <label>Cena samochodu (BRUTTO)</label>
                 <div class="input-wrapper">
-                    <input type="number" id="carPrice" value="130000" step="1000">
+                    <input type="number" id="carPriceBrutto" value="150000" step="1000">
                     <span>PLN</span>
                 </div>
             </div>
 
-            <div class="form-group linked">
-                <label>Wpłata własna (Zamiennie % lub PLN)</label>
-                <div class="input-row">
-                    <div class="input-wrapper">
-                        <input type="number" id="depositPercent" value="10" min="0" max="100" step="1">
-                        <span>%</span>
-                    </div>
-                    <div class="input-wrapper">
-                        <input type="number" id="depositAmount" min="0" step="100">
-                        <span>PLN</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="grid-2" style="gap: 10px;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
                 <div class="form-group">
                     <label>Okres spłaty</label>
                     <select id="months">
@@ -222,7 +230,7 @@
                     </select>
                 </div>
                 <div class="form-group">
-                    <label>Oprocentowanie roczne</label>
+                    <label>Oprocentowanie (Roczne)</label>
                     <div class="input-wrapper">
                         <input type="number" id="interestRate" value="7.9" step="0.1">
                         <span>%</span>
@@ -230,54 +238,84 @@
                 </div>
             </div>
 
-            <div class="form-group linked">
-                <label>Wykup / Rata balonowa (Zamiennie % lub PLN)</label>
-                <div class="input-row">
-                    <div class="input-wrapper">
-                        <input type="number" id="buyoutPercent" value="30" min="0" max="100" step="1">
-                        <span>%</span>
-                    </div>
-                    <div class="input-wrapper">
-                        <input type="number" id="buyoutAmount" min="0" step="100">
-                        <span>PLN</span>
-                    </div>
-                </div>
-            </div>
-
             <div class="form-group">
-                <label>Prowizja dealera (doliczana do finansowania)</label>
+                <label>Prowizja dealera</label>
                 <div class="input-wrapper">
                     <input type="number" id="dealerCommission" value="2" step="0.5">
                     <span>%</span>
                 </div>
             </div>
+
+            <!-- SEKCJA PODZIAŁU % / PLN DLA KREDYTU I LEASINGU -->
+            <div class="form-group linked">
+                <label style="color: #60a5fa;">Kredyt: Wpłata własna</label>
+                <div class="input-row">
+                    <div class="input-wrapper"><input type="number" id="cDepositPct" value="10"><span>%</span></div>
+                    <div class="input-wrapper"><input type="number" id="cDepositAmt"><span>Brutto</span></div>
+                </div>
+            </div>
+
+            <div class="form-group linked">
+                <label style="color: #60a5fa;">Kredyt: Wykup / Balon</label>
+                <div class="input-row">
+                    <div class="input-wrapper"><input type="number" id="cBuyoutPct" value="30"><span>%</span></div>
+                    <div class="input-wrapper"><input type="number" id="cBuyoutAmt"><span>Brutto</span></div>
+                </div>
+            </div>
+
+            <div class="form-group linked">
+                <label style="color: #34d399;">Leasing: Wpłata początkowa</label>
+                <div class="input-row">
+                    <div class="input-wrapper"><input type="number" id="lDepositPct" value="10"><span>%</span></div>
+                    <div class="input-wrapper"><input type="number" id="lDepositAmt"><span>Netto</span></div>
+                </div>
+            </div>
+
+            <div class="form-group linked">
+                <label style="color: #34d399;">Leasing: Wykup końcowy</label>
+                <div class="input-row">
+                    <div class="input-wrapper"><input type="number" id="lBuyoutPct" value="1"><span>%</span></div>
+                    <div class="input-wrapper"><input type="number" id="lBuyoutAmt"><span>Netto</span></div>
+                </div>
+            </div>
         </div>
 
+        <!-- 2. WYNIKI KREDYT (BRUTTO) -->
         <div class="calculator-results">
-            <div class="results-card">
-                <h2 id="resultVehicle">Prezentacja oferty</h2>
-                <div class="main-rate" id="monthlyRateDisplay">0,00 PLN</div>
+            <div class="results-card credit">
+                <div>
+                    <h2>Kredyt Samochodowy</h2>
+                    <div class="sub-title">Dedykowany dla osób prywatnych</div>
+                    <div class="main-rate" id="cMonthlyRate">0 PLN</div>
+                </div>
                 
                 <div class="summary-details">
-                    <div class="summary-row">
-                        <span>Cena pojazdu:</span>
-                        <span id="sumPrice">0 PLN</span>
-                    </div>
-                    <div class="summary-row">
-                        <span>Wpłata własna:</span>
-                        <span id="sumDeposit">0 PLN</span>
-                    </div>
-                    <div class="summary-row">
-                        <span>Kwota prowizji:</span>
-                        <span id="sumCommission">0 PLN</span>
-                    </div>
-                    <div class="summary-row">
-                        <span>Kwota kredytu netto:</span>
-                        <span id="sumFinanced">0 PLN</span>
-                    </div>
-                    <div class="summary-row">
-                        <span>Wartość wykupu:</span>
-                        <span id="sumBuyout">0 PLN</span>
+                    <div class="summary-row"><span>Cena pojazdu (Brutto):</span><span id="scPrice">0 PLN</span></div>
+                    <div class="summary-row"><span>Wpłata własna:</span><span id="scDeposit">0 PLN</span></div>
+                    <div class="summary-row"><span>Prowizja dealera:</span><span id="scComm">0 PLN</span></div>
+                    <div class="summary-row"><span>Kwota kredytu:</span><span id="scFinanced">0 PLN</span></div>
+                    <div class="summary-row"><span>Wykup (Balon):</span><span id="scBuyout">0 PLN</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. WYNIKI LEASING (NETTO) -->
+        <div class="calculator-results">
+            <div class="results-card lease">
+                <div>
+                    <h2>Leasing Operacyjny</h2>
+                    <div class="sub-title">Dedykowany dla Firm / B2B</div>
+                    <div class="main-rate" id="lMonthlyRate">0 PLN</div>
+                </div>
+                
+                <div class="summary-details">
+                    <div class="summary-row"><span>Cena pojazdu (Netto):</span><span id="slPrice">0 PLN</span></div>
+                    <div class="summary-row"><span>Wpłata początkowa:</span><span id="slDeposit">0 PLN</span></div>
+                    <div class="summary-row"><span>Prowizja (do finans.):</span><span id="slComm">0 PLN</span></div>
+                    <div class="summary-row"><span>Wartość finansowana:</span><span id="slFinanced">0 PLN</span></div>
+                    <div class="summary-row"><span>Wykup końcowy:</span><span id="slBuyout">0 PLN</span></div>
+                    <div style="margin-top:10px; border-top:1px dashed rgba(255,255,255,0.3); padding-top:10px;" class="summary-row">
+                        <span>Suma opłat leasingu:</span><span class="badge" id="slTotalCost">0%</span>
                     </div>
                 </div>
             </div>
@@ -286,118 +324,114 @@
 </div>
 
 <script>
-    // Selektory elementów
-    const carPriceInput = document.getElementById('carPrice');
-    const depositPercentInput = document.getElementById('depositPercent');
-    const depositAmountInput = document.getElementById('depositAmount');
-    const buyoutPercentInput = document.getElementById('buyoutPercent');
-    const buyoutAmountInput = document.getElementById('buyoutAmount');
-    const monthsInput = document.getElementById('months');
-    const interestRateInput = document.getElementById('interestRate');
-    const dealerCommissionInput = document.getElementById('dealerCommission');
-    const brandInput = document.getElementById('brand');
-    const modelInput = document.getElementById('model');
+    // Selektory
+    const priceBruttoInp = document.getElementById('carPriceBrutto');
+    const monthsInp = document.getElementById('months');
+    const interestInp = document.getElementById('interestRate');
+    const commInp = document.getElementById('dealerCommission');
+    const brandInp = document.getElementById('brand');
+    const modelInp = document.getElementById('model');
 
-    // Inicjalizacja kwot na bazie domyślnych procentów
-    function initValues() {
-        const price = parseFloat(carPriceInput.value) || 0;
-        depositAmountInput.value = Math.round(price * (parseFloat(depositPercentInput.value) / 100));
-        buyoutAmountInput.value = Math.round(price * (parseFloat(buyoutPercentInput.value) / 100));
-        calculateRate();
+    // Kredyt kontrole
+    const cDepPct = document.getElementById('cDepositPct'); const cDepAmt = document.getElementById('cDepositAmt');
+    const cBuyPct = document.getElementById('cBuyoutPct'); const cBuyAmt = document.getElementById('cBuyoutAmt');
+
+    // Leasing kontrole
+    const lDepPct = document.getElementById('lDepositPct'); const lDepAmt = document.getElementById('lDepositAmt');
+    const lBuyPct = document.getElementById('lBuyoutPct'); const lBuyAmt = document.getElementById('lBuyoutAmt');
+
+    const fmt = new Intl.NumberFormat('pl-PL', { style: 'currency', currency: 'PLN', maximumFractionDigits: 0 });
+
+    function getNetto(brutto) { return brutto / 1.23; }
+
+    function init() {
+        updateAmountsFromPercentages();
+        calculateEverything();
     }
 
-    // Eventy dla wzajemnego przeliczania Wpłaty
-    depositPercentInput.addEventListener('input', () => {
-        const price = parseFloat(carPriceInput.value) || 0;
-        const pct = parseFloat(depositPercentInput.value) || 0;
-        depositAmountInput.value = Math.round(price * (pct / 100));
-        calculateRate();
-    });
+    function updateAmountsFromPercentages() {
+        const pBrutto = parseFloat(priceBruttoInp.value) || 0;
+        const pNetto = getNetto(pBrutto);
 
-    depositAmountInput.addEventListener('input', () => {
-        const price = parseFloat(carPriceInput.value) || 0;
-        const amt = parseFloat(depositAmountInput.value) || 0;
-        depositPercentInput.value = price > 0 ? ((amt / price) * 100).toFixed(1) : 0;
-        calculateRate();
-    });
+        cDepAmt.value = Math.round(pBrutto * ((parseFloat(cDepPct.value) || 0) / 100));
+        cBuyAmt.value = Math.round(pBrutto * ((parseFloat(cBuyPct.value) || 0) / 100));
 
-    // Eventy dla wzajemnego przeliczania Wykupu
-    buyoutPercentInput.addEventListener('input', () => {
-        const price = parseFloat(carPriceInput.value) || 0;
-        const pct = parseFloat(buyoutPercentInput.value) || 0;
-        buyoutAmountInput.value = Math.round(price * (pct / 100));
-        calculateRate();
-    });
+        lDepAmt.value = Math.round(pNetto * ((parseFloat(lDepPct.value) || 0) / 100));
+        lBuyAmt.value = Math.round(pNetto * ((parseFloat(lBuyPct.value) || 0) / 100));
+    }
 
-    buyoutAmountInput.addEventListener('input', () => {
-        const price = parseFloat(carPriceInput.value) || 0;
-        const amt = parseFloat(buyoutAmountInput.value) || 0;
-        buyoutPercentInput.value = price > 0 ? ((amt / price) * 100).toFixed(1) : 0;
-        calculateRate();
-    });
+    // Obliczanie raty PMT z wartością końcową
+    function pmt(rate, months, pv, fv) {
+        const r = (rate / 100) / 12;
+        if (r === 0) return (pv - fv) / months;
+        return (pv * r * Math.pow(1 + r, months) - fv * r) / (Math.pow(1 + r, months) - 1);
+    }
 
-    // Rekalkulacja przy zmianie ceny bazowej
-    carPriceInput.addEventListener('input', () => {
-        const price = parseFloat(carPriceInput.value) || 0;
-        const depPct = parseFloat(depositPercentInput.value) || 0;
-        const buyPct = parseFloat(buyoutPercentInput.value) || 0;
-        depositAmountInput.value = Math.round(price * (depPct / 100));
-        buyoutAmountInput.value = Math.round(price * (buyPct / 100));
-        calculateRate();
-    });
+    function calculateEverything() {
+        const pBrutto = parseFloat(priceBruttoInp.value) || 0;
+        const pNetto = getNetto(pBrutto);
+        const months = parseInt(monthsInp.value) || 36;
+        const interest = parseFloat(interestInp.value) || 0;
+        const commPct = parseFloat(commInp.value) || 0;
 
-    // Pozostałe listenery
-    [monthsInput, interestRateInput, dealerCommissionInput, brandInput, modelInput].forEach(el => {
-        el.addEventListener('input', calculateRate);
-    });
+        // Tytuł pojazdu
+        const b = brandInp.value.trim(); const m = modelInp.value.trim();
+        document.getElementById('mainTitle').innerText = (b || m) ? `Oferta: ${b} ${m}` : "Kalkulator Finansowy ASO";
 
-    // Główna funkcja licząca ratę (standardowa formuła PMT dla kredytu z balonem)
-    function calculateRate() {
-        const price = parseFloat(carPriceInput.value) || 0;
-        const deposit = parseFloat(depositAmountInput.value) || 0;
-        const buyout = parseFloat(buyoutAmountInput.value) || 0;
-        const months = parseInt(monthsInput.value) || 24;
-        const yearlyInterest = parseFloat(interestRateInput.value) || 0;
-        const commissionPct = parseFloat(dealerCommissionInput.value) || 0;
+        // --- PRZELICZENIA KREDYTU (BRUTTO) ---
+        const cDep = parseFloat(cDepAmt.value) || 0;
+        const cBuy = parseFloat(cBuyAmt.value) || 0;
+        const cComm = pBrutto * (commPct / 100);
+        const cFinanced = pBrutto - cDep + cComm;
+        const cRate = pmt(interest, months, cFinanced, cBuy);
 
-        // Dynamiczny nagłówek pojazdu
-        const brand = brandInput.value.trim();
-        const model = modelInput.value.trim();
-        document.getElementById('resultVehicle').innerText = (brand || model) ? `${brand} ${model}` : "Prezentacja oferty";
+        document.getElementById('cMonthlyRate').innerText = cRate > 0 ? `${fmt.format(cRate)} / mc` : "0 PLN";
+        document.getElementById('scPrice').innerText = fmt.format(pBrutto);
+        document.getElementById('scDeposit').innerText = `${fmt.format(cDep)} (${cDepPct.value}%)`;
+        document.getElementById('scComm').innerText = fmt.format(cComm);
+        document.getElementById('scFinanced').innerText = fmt.format(Math.max(0, cFinanced));
+        document.getElementById('scBuyout').innerText = `${fmt.format(cBuy)} (${cBuyPct.value}%)`;
 
-        // Obliczanie prowizji dealera i kwoty kredytu
-        const commissionAmount = price * (commissionPct / 100);
-        const financedNet = price - deposit + commissionAmount; 
+        // --- PRZELICZENIA LEASINGU (NETTO) ---
+        const lDep = parseFloat(lDepAmt.value) || 0;
+        const lBuy = parseFloat(lBuyAmt.value) || 0;
+        const lComm = pNetto * (commPct / 100);
+        const lFinanced = pNetto - lDep + lComm;
+        const lRate = pmt(interest, months, lFinanced, lBuy);
 
-        // Oprocentowanie miesięczne
-        const r = (yearlyInterest / 100) / 12;
-
-        let monthlyRate = 0;
-        if (financedNet > 0) {
-            if (r === 0) {
-                // Kredyt 0%
-                monthlyRate = (financedNet - buyout) / months;
-            } else {
-                // Wzór na ratę stałą przy kredycie z wartością końcową (wykupem)
-                const pv = financedNet;
-                const fv = buyout;
-                monthlyRate = (pv * r * Math.pow(1 + r, months) - fv * r) / (Math.pow(1 + r, months) - 1);
-            }
+        // Całkowity koszt leasingu (Suma opłat)
+        let totalCostPct = 0;
+        if (pNetto > 0) {
+            const totalPaid = lDep + (lRate * months) + lBuy;
+            totalCostPct = (totalPaid / pNetto) * 100;
         }
 
-        // Formatowanie do waluty PLN
-        const formatter = new Intl.NumberFormat('pl-PL', { style: 'currency', currency: 'PLN', maximumFractionDigits: 0 });
-
-        document.getElementById('monthlyRateDisplay').innerText = monthlyRate > 0 ? `${formatter.format(monthlyRate)} / mc` : "0 PLN";
-        document.getElementById('sumPrice').innerText = formatter.format(price);
-        document.getElementById('sumDeposit').innerText = `${formatter.format(deposit)} (${parseFloat(depositPercentInput.value || 0)}%)`;
-        document.getElementById('sumCommission').innerText = formatter.format(commissionAmount);
-        document.getElementById('sumFinanced').innerText = formatter.format(Math.max(0, financedNet));
-        document.getElementById('sumBuyout').innerText = `${formatter.format(buyout)} (${parseFloat(buyoutPercentInput.value || 0)}%)`;
+        document.getElementById('lMonthlyRate').innerText = lRate > 0 ? `${fmt.format(lRate)} netto / mc` : "0 PLN";
+        document.getElementById('slPrice').innerText = `${fmt.format(pNetto)} netto`;
+        document.getElementById('slDeposit').innerText = `${fmt.format(lDep)} (${lDepPct.value}%)`;
+        document.getElementById('slComm').innerText = fmt.format(lComm);
+        document.getElementById('slFinanced').innerText = fmt.format(Math.max(0, lFinanced));
+        document.getElementById('slBuyout').innerText = `${fmt.format(lBuy)} (${lBuyPct.value}%)`;
+        document.getElementById('slTotalCost').innerText = totalCostPct > 0 ? `${totalCostPct.toFixed(1)}%` : "0%";
     }
 
-    // Uruchomienie przy starcie
-    initValues();
+    // Słuchacze zdarzeń ceny głównej i parametrów globalnych
+    priceBruttoInp.addEventListener('input', () => { updateAmountsFromPercentages(); calculateEverything(); });
+    [monthsInp, interestInp, commInp, brandInp, modelInp].forEach(el => el.addEventListener('input', calculateEverything));
+
+    // Słuchacze Kredyt
+    cDepPct.addEventListener('input', () => { cDepAmt.value = Math.round((parseFloat(priceBruttoInp.value) || 0) * (parseFloat(cDepPct.value || 0) / 100)); calculateEverything(); });
+    cDepAmt.addEventListener('input', () => { const p = parseFloat(priceBruttoInp.value) || 0; cDepPct.value = p > 0 ? ((parseFloat(cDepAmt.value || 0) / p) * 100).toFixed(1) : 0; calculateEverything(); });
+    cBuyPct.addEventListener('input', () => { cBuyAmt.value = Math.round((parseFloat(priceBruttoInp.value) || 0) * (parseFloat(cBuyPct.value || 0) / 100)); calculateEverything(); });
+    cBuyAmt.addEventListener('input', () => { const p = parseFloat(priceBruttoInp.value) || 0; cBuyPct.value = p > 0 ? ((parseFloat(cBuyAmt.value || 0) / p) * 100).toFixed(1) : 0; calculateEverything(); });
+
+    // Słuchacze Leasing
+    lDepPct.addEventListener('input', () => { lDepAmt.value = Math.round(getNetto(parseFloat(priceBruttoInp.value) || 0) * (parseFloat(lDepPct.value || 0) / 100)); calculateEverything(); });
+    lDepAmt.addEventListener('input', () => { const p = getNetto(parseFloat(priceBruttoInp.value) || 0); lDepPct.value = p > 0 ? ((parseFloat(lDepAmt.value || 0) / p) * 100).toFixed(1) : 0; calculateEverything(); });
+    lBuyPct.addEventListener('input', () => { lBuyAmt.value = Math.round(getNetto(parseFloat(priceBruttoInp.value) || 0) * (parseFloat(lBuyPct.value || 0) / 100)); calculateEverything(); });
+    lBuyAmt.addEventListener('input', () => { const p = getNetto(parseFloat(priceBruttoInp.value) || 0); lBuyPct.value = p > 0 ? ((parseFloat(lBuyAmt.value || 0) / p) * 100).toFixed(1) : 0; calculateEverything(); });
+
+    init();
 </script>
 </body>
 </html>
