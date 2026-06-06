@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Finansowy - ASO</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-color: #2563eb;
+            --accent-hover: #1d4ed8;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .dashboard {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            width: 100%;
+            max-width: 900px;
+            padding: 30px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+
+        header {
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 15px;
+        }
+
+        header h1 {
+            font-size: 24px;
+            color: var(--text-main);
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group.linked {
+            background: rgba(255,255,255,0.02);
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px dashed var(--border-color);
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            flex: 1;
+        }
+
+        .input-wrapper span {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px 35px 10px 12px;
+            background-color: #0f172a;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: #fff;
+            font-size: 15px;
+            transition: border 0.2s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        .results-card {
+            background: linear-gradient(135deg, #1e40af, #1e3a8a);
+            border-radius: 8px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            height: 100%;
+        }
+
+        .results-card h2 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #bfdbfe;
+            margin-bottom: 10px;
+        }
+
+        .main-rate {
+            font-size: 42px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 20px;
+        }
+
+        .summary-details {
+            width: 100%;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding-top: 15px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="dashboard">
+    <header>
+        <h1>Szybki Kalkulator Raty – Multibrand ASO</h1>
+        <p>Obsługa marek chińskich i japońskich | Wersja mobilna dla handlowców</p>
+    </header>
+
+    <div class="grid-2">
+        <div class="calculator-inputs">
+            <div class="grid-2" style="gap: 10px;">
+                <div class="form-group">
+                    <label>Marka</label>
+                    <input type="text" id="brand" placeholder="np. Omoda, Toyota" value="">
+                </div>
+                <div class="form-group">
+                    <label>Model</label>
+                    <input type="text" id="model" placeholder="np. 5, RAV4" value="">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Cena samochodu (brutto)</label>
+                <div class="input-wrapper">
+                    <input type="number" id="carPrice" value="130000" step="1000">
+                    <span>PLN</span>
+                </div>
+            </div>
+
+            <div class="form-group linked">
+                <label>Wpłata własna (Zamiennie % lub PLN)</label>
+                <div class="input-row">
+                    <div class="input-wrapper">
+                        <input type="number" id="depositPercent" value="10" min="0" max="100" step="1">
+                        <span>%</span>
+                    </div>
+                    <div class="input-wrapper">
+                        <input type="number" id="depositAmount" min="0" step="100">
+                        <span>PLN</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-2" style="gap: 10px;">
+                <div class="form-group">
+                    <label>Okres spłaty</label>
+                    <select id="months">
+                        <option value="24">24 miesiące</option>
+                        <option value="36" selected>36 miesięcy</option>
+                        <option value="48">48 miesięcy</option>
+                        <option value="60">60 miesięcy</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Oprocentowanie roczne</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="interestRate" value="7.9" step="0.1">
+                        <span>%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group linked">
+                <label>Wykup / Rata balonowa (Zamiennie % lub PLN)</label>
+                <div class="input-row">
+                    <div class="input-wrapper">
+                        <input type="number" id="buyoutPercent" value="30" min="0" max="100" step="1">
+                        <span>%</span>
+                    </div>
+                    <div class="input-wrapper">
+                        <input type="number" id="buyoutAmount" min="0" step="100">
+                        <span>PLN</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Prowizja dealera (doliczana do finansowania)</label>
+                <div class="input-wrapper">
+                    <input type="number" id="dealerCommission" value="2" step="0.5">
+                    <span>%</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="calculator-results">
+            <div class="results-card">
+                <h2 id="resultVehicle">Prezentacja oferty</h2>
+                <div class="main-rate" id="monthlyRateDisplay">0,00 PLN</div>
+                
+                <div class="summary-details">
+                    <div class="summary-row">
+                        <span>Cena pojazdu:</span>
+                        <span id="sumPrice">0 PLN</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Wpłata własna:</span>
+                        <span id="sumDeposit">0 PLN</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Kwota prowizji:</span>
+                        <span id="sumCommission">0 PLN</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Kwota kredytu netto:</span>
+                        <span id="sumFinanced">0 PLN</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Wartość wykupu:</span>
+                        <span id="sumBuyout">0 PLN</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Selektory elementów
+    const carPriceInput = document.getElementById('carPrice');
+    const depositPercentInput = document.getElementById('depositPercent');
+    const depositAmountInput = document.getElementById('depositAmount');
+    const buyoutPercentInput = document.getElementById('buyoutPercent');
+    const buyoutAmountInput = document.getElementById('buyoutAmount');
+    const monthsInput = document.getElementById('months');
+    const interestRateInput = document.getElementById('interestRate');
+    const dealerCommissionInput = document.getElementById('dealerCommission');
+    const brandInput = document.getElementById('brand');
+    const modelInput = document.getElementById('model');
+
+    // Inicjalizacja kwot na bazie domyślnych procentów
+    function initValues() {
+        const price = parseFloat(carPriceInput.value) || 0;
+        depositAmountInput.value = Math.round(price * (parseFloat(depositPercentInput.value) / 100));
+        buyoutAmountInput.value = Math.round(price * (parseFloat(buyoutPercentInput.value) / 100));
+        calculateRate();
+    }
+
+    // Eventy dla wzajemnego przeliczania Wpłaty
+    depositPercentInput.addEventListener('input', () => {
+        const price = parseFloat(carPriceInput.value) || 0;
+        const pct = parseFloat(depositPercentInput.value) || 0;
+        depositAmountInput.value = Math.round(price * (pct / 100));
+        calculateRate();
+    });
+
+    depositAmountInput.addEventListener('input', () => {
+        const price = parseFloat(carPriceInput.value) || 0;
+        const amt = parseFloat(depositAmountInput.value) || 0;
+        depositPercentInput.value = price > 0 ? ((amt / price) * 100).toFixed(1) : 0;
+        calculateRate();
+    });
+
+    // Eventy dla wzajemnego przeliczania Wykupu
+    buyoutPercentInput.addEventListener('input', () => {
+        const price = parseFloat(carPriceInput.value) || 0;
+        const pct = parseFloat(buyoutPercentInput.value) || 0;
+        buyoutAmountInput.value = Math.round(price * (pct / 100));
+        calculateRate();
+    });
+
+    buyoutAmountInput.addEventListener('input', () => {
+        const price = parseFloat(carPriceInput.value) || 0;
+        const amt = parseFloat(buyoutAmountInput.value) || 0;
+        buyoutPercentInput.value = price > 0 ? ((amt / price) * 100).toFixed(1) : 0;
+        calculateRate();
+    });
+
+    // Rekalkulacja przy zmianie ceny bazowej
+    carPriceInput.addEventListener('input', () => {
+        const price = parseFloat(carPriceInput.value) || 0;
+        const depPct = parseFloat(depositPercentInput.value) || 0;
+        const buyPct = parseFloat(buyoutPercentInput.value) || 0;
+        depositAmountInput.value = Math.round(price * (depPct / 100));
+        buyoutAmountInput.value = Math.round(price * (buyPct / 100));
+        calculateRate();
+    });
+
+    // Pozostałe listenery
+    [monthsInput, interestRateInput, dealerCommissionInput, brandInput, modelInput].forEach(el => {
+        el.addEventListener('input', calculateRate);
+    });
+
+    // Główna funkcja licząca ratę (standardowa formuła PMT dla kredytu z balonem)
+    function calculateRate() {
+        const price = parseFloat(carPriceInput.value) || 0;
+        const deposit = parseFloat(depositAmountInput.value) || 0;
+        const buyout = parseFloat(buyoutAmountInput.value) || 0;
+        const months = parseInt(monthsInput.value) || 24;
+        const yearlyInterest = parseFloat(interestRateInput.value) || 0;
+        const commissionPct = parseFloat(dealerCommissionInput.value) || 0;
+
+        // Dynamiczny nagłówek pojazdu
+        const brand = brandInput.value.trim();
+        const model = modelInput.value.trim();
+        document.getElementById('resultVehicle').innerText = (brand || model) ? `${brand} ${model}` : "Prezentacja oferty";
+
+        // Obliczanie prowizji dealera i kwoty kredytu
+        const commissionAmount = price * (commissionPct / 100);
+        const financedNet = price - deposit + commissionAmount; 
+
+        // Oprocentowanie miesięczne
+        const r = (yearlyInterest / 100) / 12;
+
+        let monthlyRate = 0;
+        if (financedNet > 0) {
+            if (r === 0) {
+                // Kredyt 0%
+                monthlyRate = (financedNet - buyout) / months;
+            } else {
+                // Wzór na ratę stałą przy kredycie z wartością końcową (wykupem)
+                const pv = financedNet;
+                const fv = buyout;
+                monthlyRate = (pv * r * Math.pow(1 + r, months) - fv * r) / (Math.pow(1 + r, months) - 1);
+            }
+        }
+
+        // Formatowanie do waluty PLN
+        const formatter = new Intl.NumberFormat('pl-PL', { style: 'currency', currency: 'PLN', maximumFractionDigits: 0 });
+
+        document.getElementById('monthlyRateDisplay').innerText = monthlyRate > 0 ? `${formatter.format(monthlyRate)} / mc` : "0 PLN";
+        document.getElementById('sumPrice').innerText = formatter.format(price);
+        document.getElementById('sumDeposit').innerText = `${formatter.format(deposit)} (${parseFloat(depositPercentInput.value || 0)}%)`;
+        document.getElementById('sumCommission').innerText = formatter.format(commissionAmount);
+        document.getElementById('sumFinanced').innerText = formatter.format(Math.max(0, financedNet));
+        document.getElementById('sumBuyout').innerText = `${formatter.format(buyout)} (${parseFloat(buyoutPercentInput.value || 0)}%)`;
+    }
+
+    // Uruchomienie przy starcie
+    initValues();
+</script>
+</body>
+</html>
